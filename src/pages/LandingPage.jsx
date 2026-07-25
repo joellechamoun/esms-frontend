@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import logo from "../assets/lebanese-university-logo.png";
 import "./LandingPage.css";
 
 function LandingPage() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="landing-page">
       <header className="landing-header">
@@ -14,7 +17,24 @@ function LandingPage() {
           </div>
         </div>
 
-        <nav className="landing-nav">
+        <button
+          type="button"
+          className="landing-nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        <nav
+          className={`landing-nav${menuOpen ? " is-open" : ""}`}
+          onClick={(e) => {
+            if (e.target.closest("a")) setMenuOpen(false);
+          }}
+        >
           <a href="#home">Home</a>
           <a href="#about">About</a>
           <a href="#features">Features</a>

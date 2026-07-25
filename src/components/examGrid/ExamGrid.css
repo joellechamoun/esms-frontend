@@ -11,7 +11,7 @@ table.exam-grid {
 }
 
 .exam-grid-corner {
-  background: #245a9b;
+  background: var(--color-table-header);
 }
 
 .exam-grid-major-header {
@@ -21,20 +21,20 @@ table.exam-grid {
 
 .exam-grid-major-code {
   display: block;
-  font-size: 15px;
+  font-size: var(--text-md);
 }
 
 .exam-grid-major-name {
   display: block;
-  font-size: 11px;
+  font-size: var(--text-2xs);
   font-weight: 400;
   opacity: 0.85;
   margin-top: 2px;
 }
 
 .exam-grid-date-cell {
-  background: #eef3fb;
-  color: #071b33;
+  background: var(--color-tint-100);
+  color: var(--color-navy-950);
   font-weight: 700;
   white-space: nowrap;
   vertical-align: middle;
@@ -42,13 +42,13 @@ table.exam-grid {
 
 .exam-grid-time-cell {
   white-space: nowrap;
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-weight: 600;
-  background: #f7f9fc;
+  background: var(--color-tint-140);
 }
 
 tr.date-group-start td {
-  border-top: 2px solid #cfd6df;
+  border-top: 2px solid var(--color-border);
 }
 
 .exam-grid-cell {
@@ -58,18 +58,18 @@ tr.date-group-start td {
 }
 
 .exam-grid-cell.cell-empty {
-  background: #fbfcfe;
+  background: var(--color-tint-150);
 }
 
 .exam-grid-cell.cell-drop-valid {
   background: rgba(217, 167, 56, 0.25);
-  outline: 2px dashed #d9a738;
+  outline: 2px dashed var(--color-accent-strong);
   outline-offset: -2px;
 }
 
 .exam-grid-cell.cell-drop-invalid {
   background: rgba(192, 57, 43, 0.12);
-  outline: 2px dashed #c0392b;
+  outline: 2px dashed var(--color-danger);
   outline-offset: -2px;
 }
 
@@ -81,7 +81,7 @@ tr.date-group-start td {
   gap: 2px;
   padding: 8px 10px;
   border-radius: 5px;
-  background: #0b2f57;
+  background: var(--color-primary);
   color: white;
   text-align: left;
   user-select: none;
@@ -101,7 +101,7 @@ tr.date-group-start td {
 
 .exam-course-chip .chip-code {
   font-weight: 700;
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .exam-course-chip .chip-name {
@@ -109,13 +109,13 @@ tr.date-group-start td {
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  font-size: 11px;
+  font-size: var(--text-2xs);
   opacity: 0.85;
 }
 
 .exam-course-chip .chip-year {
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: var(--text-3xs);
   font-weight: 700;
   text-transform: uppercase;
   opacity: 0.8;
@@ -125,7 +125,7 @@ tr.date-group-start td {
 
 .unscheduled-course-sidebar {
   background: white;
-  border: 1px solid #e1e5eb;
+  border: 1px solid var(--color-gray-200);
   border-radius: 4px;
   padding: 18px;
 }
@@ -143,22 +143,22 @@ tr.date-group-start td {
 .sidebar-year-pill {
   padding: 5px 12px;
   border-radius: 5px;
-  border: 1px solid #cfd6df;
+  border: 1px solid var(--color-border);
   background: white;
-  color: #0b2f57;
-  font-size: 12px;
+  color: var(--color-primary);
+  font-size: var(--text-xs);
   font-weight: 700;
   cursor: pointer;
 }
 
 .sidebar-year-pill:hover {
-  background: #eef3fb;
+  background: var(--color-tint-100);
 }
 
 .sidebar-year-pill.active {
-  background: #c9a24d;
-  color: #071b33;
-  border-color: #c9a24d;
+  background: var(--color-accent);
+  color: var(--color-navy-950);
+  border-color: var(--color-accent);
 }
 
 .unscheduled-course-list {
@@ -189,17 +189,17 @@ tr.date-group-start td {
   padding: 8px 16px;
   border-radius: 5px;
   background: white;
-  border: 1px solid #cfd6df;
-  color: #0b2f57;
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
   font-weight: 700;
   cursor: pointer;
 }
 
 .grid-tab:hover {
-  background: #eef3fb;
+  background: var(--color-tint-100);
 }
 
 .grid-tab.active {
-  background: #0b2f57;
+  background: var(--color-primary);
   color: white;
 }
