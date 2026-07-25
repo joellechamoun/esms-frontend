@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import logo from "../assets/lebanese-university-logo.png";
 import "./AdminLayout.css";
 
 function AdminLayout() {
   const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -29,10 +31,26 @@ function AdminLayout() {
 
         <div className="portal-actions">
           <button onClick={handleLogout}>Logout</button>
+          <button
+            type="button"
+            className="portal-menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
         </div>
       </header>
 
-      <nav className="portal-menu">
+      <nav
+        className={`portal-menu${menuOpen ? " is-open" : ""}`}
+        onClick={(e) => {
+          if (e.target.closest("a")) setMenuOpen(false);
+        }}
+      >
         <NavLink to="/dashboard">Dashboard</NavLink>
         <NavLink to="/users">Users</NavLink>
         <NavLink to="/departments">Departments</NavLink>

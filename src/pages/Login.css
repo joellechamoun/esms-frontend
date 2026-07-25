@@ -7,10 +7,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 20px;
   }
-  
+
   .login-card {
     width: 410px;
+    max-width: 100%;
     background: white;
     padding: 38px;
     border-radius: 16px;
@@ -25,14 +27,14 @@
   
   .login-card h2 {
     margin: 8px 0;
-    color: #071b33;
-    font-size: 30px;
+    color: var(--color-navy-950);
+    font-size: var(--text-6xl);
   }
   
   .login-card p {
     margin-bottom: 28px;
-    color: #6b7280;
-    font-size: 15px;
+    color: var(--color-text-muted);
+    font-size: var(--text-md);
   }
   
   .login-card form {
@@ -42,51 +44,51 @@
   .login-card label {
     display: block;
     margin-bottom: 7px;
-    color: #374151;
+    color: var(--color-text-label);
     font-weight: 600;
-    font-size: 14px;
+    font-size: var(--text-base);
   }
   
   .login-card input {
     width: 100%;
     padding: 13px 14px;
     margin-bottom: 18px;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--color-gray-350);
     border-radius: 8px;
-    font-size: 15px;
+    font-size: var(--text-md);
     box-sizing: border-box;
   }
   
   .login-card input:focus {
     outline: none;
-    border-color: #c9a24d;
+    border-color: var(--color-accent);
     box-shadow: 0 0 0 3px rgba(201, 162, 77, 0.18);
   }
   
   .login-card button {
     width: 100%;
     padding: 13px;
-    background: #071b33;
+    background: var(--color-navy-950);
     color: white;
     border: none;
     border-radius: 8px;
-    font-size: 15px;
+    font-size: var(--text-md);
     font-weight: 700;
     cursor: pointer;
     transition: 0.2s;
   }
   
   .login-card button:hover {
-    background: #0f2f4f;
+    background: var(--color-navy-850);
   }
   
   .back-home {
     display: inline-block;
     margin-top: 20px;
-    color: #c9a24d;
+    color: var(--color-accent);
     text-decoration: none;
     font-weight: 600;
-    font-size: 14px;
+    font-size: var(--text-base);
   }
   
   .back-home:hover {
@@ -107,7 +109,7 @@
   }
   
   .register-link {
-    color: #0d2b52;
+    color: var(--color-navy-900);
   }
   
   .register-link:hover {
@@ -115,9 +117,15 @@
   }
   
   .back-home {
-    color: #c89b3c;
+    color: var(--color-gold-600);
   }
-  
+
   .back-home:hover {
     text-decoration: underline;
+  }
+
+  @media (max-width: 480px) {
+    .login-card {
+      padding: 28px 22px;
+    }
   }
