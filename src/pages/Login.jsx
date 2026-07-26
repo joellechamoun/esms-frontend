@@ -25,7 +25,9 @@ function Login() {
       });
 
       if (res.data.user.role === "Student") {
-        toast.error("The student portal isn't available yet. Please check back later.");
+        toast.error(
+          "The student portal isn't available yet. Please check back later.",
+        );
         setSubmitting(false);
         return;
       }
@@ -54,10 +56,10 @@ function Login() {
         <img src={logo} alt="Lebanese University Logo" className="login-logo" />
 
         <h2>Welcome Back</h2>
-        <p>Login to access the ExamFlow account</p>
+        <p>Login to access your ExamFlow account</p>
 
         <form onSubmit={handleLogin}>
-          <label>Email Address</label>
+          <label>Email </label>
           <input
             type="email"
             placeholder="name@esms.com"
@@ -75,7 +77,11 @@ function Login() {
             required
           />
 
-          <button type="submit" className="btn-with-spinner" disabled={submitting}>
+          <button
+            type="submit"
+            className="btn-with-spinner"
+            disabled={submitting}
+          >
             {submitting ? (
               <>
                 <Spinner size="sm" />

@@ -210,7 +210,7 @@ function ExamScheduleApprovals() {
             <span>Loading exam schedules...</span>
           </div>
         ) : (
-          <table>
+          <table className="data-table">
             <thead>
               <tr>
                 <th>Department</th>
@@ -227,7 +227,13 @@ function ExamScheduleApprovals() {
                   <td className="strong-cell">{s.department?.name}</td>
                   <td>{s.examSession?.name}</td>
                   <td>
-                    <span style={{ color: STATUS_COLORS[s.status], fontWeight: 700 }}>
+                    <span
+                      className="status-chip"
+                      style={{
+                        background: `${STATUS_COLORS[s.status]}1a`,
+                        color: STATUS_COLORS[s.status],
+                      }}
+                    >
                       {STATUS_LABELS[s.status]}
                     </span>
                   </td>
@@ -263,9 +269,10 @@ function ExamScheduleApprovals() {
               <p>
                 Status:{" "}
                 <span
+                  className="status-chip"
                   style={{
+                    background: `${STATUS_COLORS[selectedSchedule.status]}1a`,
                     color: STATUS_COLORS[selectedSchedule.status],
-                    fontWeight: 700,
                   }}
                 >
                   {STATUS_LABELS[selectedSchedule.status]}

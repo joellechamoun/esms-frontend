@@ -296,7 +296,7 @@ function Departments() {
             <span>Loading departments...</span>
           </div>
         ) : (
-          <table>
+          <table className="data-table">
             <thead>
               <tr>
                 <th>Code</th>
@@ -317,29 +317,31 @@ function Departments() {
                       : "— none assigned —"}
                   </td>
                   <td>
-                    {dept.head ? (
-                      <button
-                        className="table-btn danger-btn"
-                        onClick={() => setRemoveHeadDept(dept)}
-                      >
-                        Remove Head
-                      </button>
-                    ) : (
-                      <>
+                    <div className="table-actions">
+                      {dept.head ? (
                         <button
-                          className="table-btn"
-                          onClick={() => openAssignForm(dept, "create")}
+                          className="table-btn danger-btn"
+                          onClick={() => setRemoveHeadDept(dept)}
                         >
-                          Create New Head
+                          Remove Head
                         </button>
-                        <button
-                          className="table-btn"
-                          onClick={() => openAssignForm(dept, "existing")}
-                        >
-                          Assign Existing User
-                        </button>
-                      </>
-                    )}
+                      ) : (
+                        <>
+                          <button
+                            className="table-btn"
+                            onClick={() => openAssignForm(dept, "create")}
+                          >
+                            Create New Head
+                          </button>
+                          <button
+                            className="table-btn"
+                            onClick={() => openAssignForm(dept, "existing")}
+                          >
+                            Assign Existing User
+                          </button>
+                        </>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}

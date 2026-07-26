@@ -6,6 +6,18 @@ import Spinner from "../components/Spinner";
 
 const ROLES = ["Admin", "Faculty", "HeadOfDepartment"];
 
+const ROLE_LABELS = {
+  Admin: "Admin",
+  Faculty: "Faculty",
+  HeadOfDepartment: "Head of Dept.",
+};
+
+const ROLE_CHIP_CLASS = {
+  Admin: "role-chip-admin",
+  Faculty: "role-chip-faculty",
+  HeadOfDepartment: "role-chip-headofdepartment",
+};
+
 function Users() {
   const [users, setUsers] = useState([]);
   const [departments, setDepartments] = useState([]);
@@ -228,7 +240,7 @@ function Users() {
             <span>Loading users...</span>
           </div>
         ) : (
-          <table>
+          <table className="data-table">
             <thead>
               <tr>
                 <th>Name</th>
@@ -244,24 +256,30 @@ function Users() {
                 <tr key={user._id}>
                   <td className="strong-cell">{user.name}</td>
                   <td>{user.email}</td>
-                  <td>{user.role}</td>
+                  <td>
+                    <span className={`role-chip ${ROLE_CHIP_CLASS[user.role] || "role-chip-faculty"}`}>
+                      {ROLE_LABELS[user.role] || user.role}
+                    </span>
+                  </td>
                   <td>
                     {user.department
                       ? `${user.department.code} - ${user.department.name}`
                       : "—"}
                   </td>
                   <td>
-                    <button className="table-btn" onClick={() => handleEdit(user)}>
-                      Edit
-                    </button>
-                    {currentUser?.id !== user._id && (
-                      <button
-                        className="table-btn danger-btn"
-                        onClick={() => openDeleteModal(user._id)}
-                      >
-                        Delete
+                    <div className="table-actions">
+                      <button className="table-btn" onClick={() => handleEdit(user)}>
+                        Edit
                       </button>
-                    )}
+                      {currentUser?.id !== user._id && (
+                        <button
+                          className="table-btn danger-btn"
+                          onClick={() => openDeleteModal(user._id)}
+                        >
+                          Delete
+                        </button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}

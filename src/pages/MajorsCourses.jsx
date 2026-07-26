@@ -50,7 +50,7 @@ function MajorsCourses() {
 
   useEffect(() => {
     Promise.all([fetchMajors(), fetchCourses(), fetchDepartments()]).finally(
-      () => setLoading(false)
+      () => setLoading(false),
     );
   }, []);
 
@@ -87,7 +87,7 @@ function MajorsCourses() {
   const selectedMajor = majors.find((m) => m._id === selectedMajorId) || null;
 
   const coursesForSelectedMajor = courses.filter(
-    (c) => (c.major?._id || c.major) === selectedMajorId
+    (c) => (c.major?._id || c.major) === selectedMajorId,
   );
 
   // ===== MAJOR FORM =====
@@ -334,7 +334,7 @@ function MajorsCourses() {
             <div className="table-header">
               <div>
                 <h3>Majors</h3>
-                <p>{majors.length} major(s) — click one to manage its courses</p>
+                <p>{majors.length} major(s). Click one to manage its courses</p>
               </div>
             </div>
 
@@ -352,7 +352,9 @@ function MajorsCourses() {
                 {majors.map((major) => (
                   <tr
                     key={major._id}
-                    className={major._id === selectedMajorId ? "active-row" : ""}
+                    className={
+                      major._id === selectedMajorId ? "active-row" : ""
+                    }
                     onClick={() => selectMajor(major._id)}
                   >
                     <td className="strong-cell">{major.code}</td>
@@ -399,7 +401,9 @@ function MajorsCourses() {
               <>
                 <div className="form-card">
                   <div className="section-title">
-                    <h3>{editingCourseId ? "Edit Course" : "Add New Course"}</h3>
+                    <h3>
+                      {editingCourseId ? "Edit Course" : "Add New Course"}
+                    </h3>
                     <p>
                       {editingCourseId
                         ? `Update this course in ${selectedMajor.name}.`
@@ -514,7 +518,9 @@ function MajorsCourses() {
                               </button>
                               <button
                                 className="table-btn danger-btn"
-                                onClick={() => openDeleteCourseModal(course._id)}
+                                onClick={() =>
+                                  openDeleteCourseModal(course._id)
+                                }
                               >
                                 Delete
                               </button>

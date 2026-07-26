@@ -1,7 +1,7 @@
 .exam-grid-wrapper {
   overflow-x: auto;
   background: white;
-  border-radius: 4px;
+  border-radius: var(--radius-card);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
 }
 
@@ -34,7 +34,7 @@ table.exam-grid {
 
 .exam-grid-date-cell {
   background: var(--color-tint-100);
-  color: var(--color-navy-950);
+  color: var(--color-navy);
   font-weight: 700;
   white-space: nowrap;
   vertical-align: middle;
@@ -59,6 +59,8 @@ tr.date-group-start td {
 
 .exam-grid-cell.cell-empty {
   background: var(--color-tint-150);
+  outline: 1px dashed var(--color-gray-250);
+  outline-offset: -1px;
 }
 
 .exam-grid-cell.cell-drop-valid {
@@ -126,7 +128,7 @@ tr.date-group-start td {
 .unscheduled-course-sidebar {
   background: white;
   border: 1px solid var(--color-gray-200);
-  border-radius: 4px;
+  border-radius: var(--radius-card);
   padding: 18px;
 }
 
@@ -156,9 +158,14 @@ tr.date-group-start td {
 }
 
 .sidebar-year-pill.active {
-  background: var(--color-accent);
-  color: var(--color-navy-950);
-  border-color: var(--color-accent);
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.sidebar-year-pill:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
 }
 
 .unscheduled-course-list {
@@ -179,27 +186,35 @@ tr.date-group-start td {
 /* ================= GRID TABS (majors or years, depending on view) ================= */
 
 .grid-tab-bar {
-  display: flex;
-  gap: 8px;
+  display: inline-flex;
+  gap: 2px;
   margin-bottom: 18px;
   flex-wrap: wrap;
+  background: var(--color-tint-90);
+  padding: 3px;
+  border-radius: var(--radius-control);
 }
 
 .grid-tab {
   padding: 8px 16px;
-  border-radius: 5px;
-  background: white;
-  border: 1px solid var(--color-border);
-  color: var(--color-primary);
+  border-radius: calc(var(--radius-control) - 2px);
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
   font-weight: 700;
   cursor: pointer;
 }
 
 .grid-tab:hover {
-  background: var(--color-tint-100);
+  color: var(--color-primary);
 }
 
 .grid-tab.active {
   background: var(--color-primary);
   color: white;
+}
+
+.grid-tab:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
 }

@@ -2,22 +2,14 @@
   /* ---- COLOR PRIMITIVES ---- */
   --color-white: #ffffff;
 
-  --color-navy-950: #071b33;
-  --color-navy-900: #0d2b52;
-  --color-navy-850: #0f2f4f;
-  --color-navy-800: #0b2f57;
-  --color-navy-750: #174d85;
-  --color-navy-700: #245a9b;
-  --color-navy-600: #1f5597;
+  --color-navy: #0b2f57;
 
-  --color-gold-700: #b38d3e;
+  --color-gold-800: #8a6a24;
   --color-gold-600: #c89b3c;
   --color-gold-500: #c9a24d;
   --color-gold-450: #d9a738;
   --color-gold-200: #ead9b0;
   --color-gold-150: #f2e6cc;
-  --color-gold-100: #fff6dd;
-  --color-gold-border: #e0d4b4;
 
   --color-red-600: #c0392b;
   --color-red-500: #d84f3e;
@@ -49,13 +41,14 @@
   --color-tint-150: #fbfcfe;
 
   /* ---- SEMANTIC COLOR ALIASES ---- */
-  --color-primary: var(--color-navy-800);
-  --color-primary-hover: var(--color-navy-750);
-  --color-heading: var(--color-navy-950);
+  --color-primary: var(--color-navy);
+  --color-heading: var(--color-navy);
   --color-accent: var(--color-gold-500);
-  --color-accent-hover: var(--color-gold-700);
   --color-accent-strong: var(--color-gold-450);
-  --color-table-header: var(--color-navy-700);
+  --color-accent-deep: var(--color-gold-800);
+  --color-accent-tint: var(--color-gold-150);
+  --color-accent-tint-strong: var(--color-gold-200);
+  --color-table-header: var(--color-navy);
 
   --color-text: var(--color-gray-900);
   --color-text-secondary: var(--color-gray-800);
@@ -90,6 +83,11 @@
   --text-5xl: 28px;
   --text-6xl: 30px;
   --text-7xl: 58px;
+
+  /* ---- RADIUS SCALE ---- */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-modal: 20px;
 }
 
 * {
@@ -140,7 +138,7 @@ button {
 }
 
 button:hover {
-  background: var(--color-primary-hover);
+  filter: brightness(1.3);
 }
 
 .danger-btn {
@@ -149,6 +147,7 @@ button:hover {
 
 .danger-btn:hover {
   background: var(--color-danger-hover);
+  filter: none;
 }
 
 button:disabled {
@@ -157,7 +156,39 @@ button:disabled {
 }
 
 button:disabled:hover {
+  filter: none;
+}
+
+.primary-btn {
   background: var(--color-primary);
+  color: white;
+}
+
+.secondary-btn {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-border);
+}
+
+.secondary-btn:hover {
+  background: var(--color-tint-90);
+  filter: none;
+}
+
+.section-title {
+  margin-bottom: 16px;
+}
+
+.section-title h3 {
+  margin: 0 0 4px;
+  color: var(--color-navy);
+  font-size: var(--text-xl);
+}
+
+.section-title p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
 /* ================= SPINNER ================= */
@@ -219,7 +250,7 @@ button:disabled:hover {
   display: flex;
   align-items: center;
   gap: 22px;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-navy-600));
+  background: linear-gradient(135deg, var(--color-navy), color-mix(in srgb, var(--color-navy) 65%, white));
   color: white;
   border-radius: 10px;
   padding: 28px 32px;
@@ -263,8 +294,8 @@ button:disabled:hover {
   border-radius: 20px;
   font-size: var(--text-sm);
   font-weight: 600;
-  background: var(--color-accent);
-  color: var(--color-navy-950);
+  background: var(--color-tint-100);
+  color: var(--color-navy);
 }
 
 .dashboard-badge-muted {
@@ -303,7 +334,7 @@ button:disabled:hover {
 .stat-card {
   background: white;
   border: 1px solid var(--color-gray-150);
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   box-shadow: 0 5px 16px rgba(15, 23, 42, 0.05);
   padding: 20px 22px;
   display: block;
@@ -314,14 +345,14 @@ button:disabled:hover {
 }
 
 .stat-card-clickable:hover {
-  border-color: var(--color-navy-600);
-  box-shadow: 0 8px 22px rgba(31, 85, 151, 0.16);
+  border-color: var(--color-navy);
+  box-shadow: 0 8px 22px rgba(11, 47, 87, 0.16);
 }
 
 .stat-card-value {
   font-size: var(--text-5xl);
   font-weight: 700;
-  color: var(--color-navy-950);
+  color: var(--color-navy);
 }
 
 .stat-card-label {
@@ -346,7 +377,7 @@ button:disabled:hover {
 .chart-card {
   background: white;
   border: 1px solid var(--color-gray-150);
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   padding: 20px 22px;
 }
 
@@ -459,7 +490,7 @@ button:disabled:hover {
   flex-shrink: 0;
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--color-navy-950);
+  color: var(--color-navy);
   text-align: right;
 }
 
@@ -541,7 +572,7 @@ button:disabled:hover {
 .needs-attention-item-title {
   margin: 0 0 3px;
   font-size: var(--text-base);
-  color: var(--color-navy-950);
+  color: var(--color-navy);
 }
 
 .needs-attention-item-sub {
@@ -554,8 +585,8 @@ button:disabled:hover {
   flex-shrink: 0;
   padding: 7px 14px;
   border-radius: 5px;
-  border: 1px solid var(--color-navy-600);
-  color: var(--color-navy-600);
+  border: 1px solid var(--color-navy);
+  color: var(--color-navy);
   font-size: var(--text-sm);
   font-weight: 600;
   white-space: nowrap;
@@ -589,7 +620,7 @@ button:disabled:hover {
   margin: 0 0 4px;
   font-size: var(--text-base);
   font-weight: 600;
-  color: var(--color-navy-950);
+  color: var(--color-navy);
 }
 
 .needs-attention-empty-sub {
@@ -607,7 +638,7 @@ button:disabled:hover {
 
 .page-header h2 {
   margin: 0;
-  color: var(--color-navy-950);
+  color: var(--color-navy);
   font-size: var(--text-6xl);
   font-weight: 700;
 }
@@ -623,7 +654,7 @@ button:disabled:hover {
   display: block;
   width: 120px;
   height: 4px;
-  background: var(--color-navy-600);
+  background: var(--color-navy);
   border-radius: 10px;
   margin-top: 14px;
 }
@@ -634,7 +665,7 @@ button:disabled:hover {
 .table-card {
   background: white;
   padding: 22px;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   margin-bottom: 24px;
   box-shadow: 0 3px 14px rgba(0, 0, 0, 0.06);
   border: 1px solid var(--color-gray-130);
@@ -681,6 +712,57 @@ tbody tr.active-row {
 td button {
   margin-right: 8px;
   padding: 9px 15px;
+}
+
+.strong-cell {
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.empty-table {
+  display: block;
+  padding: 32px 12px;
+  text-align: center;
+  color: var(--color-text-faint);
+  font-size: var(--text-base);
+}
+
+.table-btn {
+  border-radius: var(--radius-control);
+  padding: 8px 14px;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.table-btn:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
+}
+
+/* ================= CHIPS (roles / statuses) ================= */
+
+.role-chip,
+.status-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-control);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.role-chip-admin {
+  background: var(--color-navy);
+  color: white;
+}
+
+.role-chip-faculty {
+  background: var(--color-tint-100);
+  color: var(--color-navy);
+}
+
+.role-chip-headofdepartment {
+  background: var(--color-gray-150);
+  color: var(--color-text-label);
 }
 
 /* ================= TIME SLOT GENERATOR ================= */
@@ -752,14 +834,14 @@ td button {
 }
 
 .form-card {
-  border-radius: 4px;
+  border-radius: var(--radius-card);
   box-shadow: none;
   border: 1px solid var(--color-gray-200);
   margin-top: 26px;
 }
 
 .table-card {
-  border-radius: 4px;
+  border-radius: var(--radius-card);
   box-shadow: none;
   border: none;
   background: transparent;
@@ -821,7 +903,7 @@ td {
   width: 420px;
   max-width: 90%;
   background: white;
-  border-radius: 8px;
+  border-radius: var(--radius-modal);
   padding: 26px;
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
   text-align: center;
@@ -829,7 +911,7 @@ td {
 
 .confirm-modal h3 {
   margin: 0 0 12px;
-  color: var(--color-navy-950);
+  color: var(--color-navy);
   font-size: var(--text-3xl);
 }
 
@@ -852,7 +934,7 @@ td {
   max-height: 80vh;
   overflow-y: auto;
   background: white;
-  border-radius: 8px;
+  border-radius: var(--radius-modal);
   padding: 26px;
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
   text-align: left;
@@ -860,7 +942,7 @@ td {
 
 .registrants-modal h3 {
   margin: 0 0 6px;
-  color: var(--color-navy-950);
+  color: var(--color-navy);
   font-size: var(--text-3xl);
 }
 
@@ -910,12 +992,6 @@ td {
   flex-wrap: nowrap;
 }
 
-.table-actions .table-btn {
-  padding: 8px 14px;
-  font-size: var(--text-sm);
-  white-space: nowrap;
-}
-
 .split-empty-state {
   background: white;
   border: 1px solid var(--color-gray-200);
@@ -938,13 +1014,13 @@ td {
 .final-schedule-year-header h2 {
   margin: 0;
   font-size: var(--text-2xl);
-  color: var(--color-navy-950);
+  color: var(--color-navy);
 }
 
 .final-schedule-year-header h3 {
   margin: 4px 0;
   font-size: var(--text-lg2);
-  color: var(--color-navy-600);
+  color: var(--color-navy);
 }
 
 .final-schedule-year-header p {

@@ -88,7 +88,7 @@ function FacultyDashboard() {
             </div>
 
             {nextExam ? (
-              <table>
+              <table className="data-table">
                 <thead>
                   <tr>
                     <th>Course</th>
