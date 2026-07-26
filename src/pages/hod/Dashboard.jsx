@@ -5,7 +5,6 @@ import api from "../../api/axios";
 import Spinner from "../../components/Spinner";
 import ProfileBanner from "../../components/ProfileBanner";
 import StatCard from "../../components/StatCard";
-import BarChart from "../../components/BarChart";
 import NeedsAttention from "../../components/NeedsAttention";
 
 const STATUS_LABELS = {
@@ -52,14 +51,6 @@ function HodDashboard() {
   const needsAttention = summary?.needsAttention;
   const latestSchedule = stats?.examSchedules?.[0];
 
-  const courseBars = stats
-    ? stats.registrationsByCourse.map((c) => ({
-        label: c.code,
-        value: c.count,
-        color: "#1f5597",
-      }))
-    : [];
-
   const attentionItems = needsAttention
     ? needsAttention.rejectedSchedules.map((s) => ({
         id: `rejected-${s.id}`,
@@ -84,11 +75,6 @@ function HodDashboard() {
               to="/hod/courses"
             />
             <StatCard
-              label="Student Registrations"
-              value={stats.totalRegistrations}
-              to="/hod/courses"
-            />
-            <StatCard
               label="Latest Schedule Status"
               value={
                 latestSchedule
@@ -97,10 +83,6 @@ function HodDashboard() {
               }
               to="/hod/exam-schedule"
             />
-          </section>
-
-          <section className="chart-grid chart-grid-single">
-            <BarChart title="Registrations by Course" bars={courseBars} />
           </section>
         </>
       )}

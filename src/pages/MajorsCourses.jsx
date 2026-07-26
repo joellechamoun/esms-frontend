@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import api from "../api/axios";
 import ConfirmModal from "../components/ConfirmModal";
-import RegistrantsModal from "../components/RegistrantsModal";
 import Spinner from "../components/Spinner";
 
 const semestersByYear = {
@@ -41,8 +40,6 @@ function MajorsCourses() {
 
   const [showDeleteCourseModal, setShowDeleteCourseModal] = useState(false);
   const [selectedCourseForDelete, setSelectedCourseForDelete] = useState(null);
-
-  const [registrantsCourse, setRegistrantsCourse] = useState(null);
 
   const availableSemesters = courseForm.year
     ? semestersByYear[courseForm.year] || []
@@ -488,7 +485,6 @@ function MajorsCourses() {
                         <th>Name</th>
                         <th>Year</th>
                         <th>Semester</th>
-                        <th>Students</th>
                         <th>Actions</th>
                       </tr>
                     </thead>
@@ -500,14 +496,6 @@ function MajorsCourses() {
                           <td>{course.name}</td>
                           <td>{course.year}</td>
                           <td>{course.semester}</td>
-                          <td>
-                            <button
-                              className="table-btn"
-                              onClick={() => setRegistrantsCourse(course)}
-                            >
-                              {course.registeredCount || 0} student(s)
-                            </button>
-                          </td>
                           <td>
                             <div className="table-actions">
                               <button
@@ -531,7 +519,7 @@ function MajorsCourses() {
 
                       {coursesForSelectedMajor.length === 0 && (
                         <tr>
-                          <td colSpan="6" className="empty-table">
+                          <td colSpan="5" className="empty-table">
                             No courses added to this major yet.
                           </td>
                         </tr>
@@ -564,13 +552,6 @@ function MajorsCourses() {
           message="Are you sure you want to delete this course? This action cannot be undone."
           onCancel={closeDeleteCourseModal}
           onConfirm={handleCourseDelete}
-        />
-      )}
-
-      {registrantsCourse && (
-        <RegistrantsModal
-          course={registrantsCourse}
-          onClose={() => setRegistrantsCourse(null)}
         />
       )}
     </div>
