@@ -854,6 +854,10 @@ td button {
   min-width: 640px;
 }
 
+.split-panel-left table {
+  min-width: 0;
+}
+
 .table-header {
   margin-bottom: 14px;
 }
