@@ -1,11 +1,22 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import logo from "../assets/lebanese-university-logo.png";
+import ChangePasswordModal from "../components/ChangePasswordModal";
 import "./AdminLayout.css";
 
 function AdminLayout() {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showChangePassword, setShowChangePassword] = useState(false);
+  const [mandatoryPasswordChange, setMandatoryPasswordChange] = useState(false);
+
+  useEffect(() => {
+    const storedUser = JSON.parse(localStorage.getItem("user") || "null");
+    if (storedUser?.mustChangePassword) {
+      setMandatoryPasswordChange(true);
+      setShowChangePassword(true);
+    }
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -59,11 +70,31 @@ function AdminLayout() {
         <NavLink to="/schedule">Schedule</NavLink>
         <NavLink to="/exam-schedules">Approvals</NavLink>
         <NavLink to="/final-schedule">Final Schedule</NavLink>
+        <button
+          type="button"
+          className="portal-menu-action"
+          onClick={() => {
+            setShowChangePassword(true);
+            setMenuOpen(false);
+          }}
+        >
+          Change Password
+        </button>
       </nav>
 
       <main className="portal-content">
         <Outlet />
       </main>
+
+      {showChangePassword && (
+        <ChangePasswordModal
+          mandatory={mandatoryPasswordChange}
+          onClose={() => {
+            setShowChangePassword(false);
+            setMandatoryPasswordChange(false);
+          }}
+        />
+      )}
     </div>
   );
 }
