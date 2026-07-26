@@ -27,7 +27,6 @@ function Users() {
   const [form, setForm] = useState({
     name: "",
     email: "",
-    password: "",
     role: "Faculty",
     department: "",
   });
@@ -71,7 +70,6 @@ function Users() {
     setForm({
       name: "",
       email: "",
-      password: "",
       role: "Faculty",
       department: "",
     });
@@ -96,14 +94,16 @@ function Users() {
         });
         toast.success("User updated successfully");
       } else {
-        await api.post("/auth/register", {
+        const res = await api.post("/auth/register", {
           name: form.name,
-          email: form.email,
-          password: form.password,
           role: form.role,
           department: form.department,
         });
-        toast.success("User created successfully");
+
+        toast.success(
+          `User created: ${res.data.email}. Default password: ${res.data.defaultPassword} (must be changed on first login)`,
+          { autoClose: false }
+        );
       }
 
       resetForm();
@@ -119,7 +119,6 @@ function Users() {
     setForm({
       name: user.name || "",
       email: user.email || "",
-      password: "",
       role: user.role || "Faculty",
       department: user.department?._id || user.department || "",
     });
@@ -172,21 +171,12 @@ function Users() {
             required
           />
 
-          <input
-            name="email"
-            type="email"
-            placeholder="Email Address"
-            value={form.email}
-            onChange={handleChange}
-            required
-          />
-
-          {!editingId && (
+          {editingId && (
             <input
-              name="password"
-              type="password"
-              placeholder="Password"
-              value={form.password}
+              name="email"
+              type="email"
+              placeholder="Email Address"
+              value={form.email}
               onChange={handleChange}
               required
             />

@@ -956,6 +956,60 @@ td {
   margin-top: 20px;
 }
 
+.change-password-modal {
+  text-align: left;
+}
+
+.change-password-modal h3,
+.change-password-modal > p {
+  text-align: center;
+}
+
+.change-password-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.change-password-modal label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-top: 6px;
+}
+
+.change-password-modal input {
+  width: 100%;
+}
+
+.password-rules {
+  list-style: none;
+  margin: 6px 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.password-rules li::before {
+  content: "✕ ";
+  color: var(--color-danger);
+}
+
+.password-rules li.rule-met {
+  color: var(--color-text);
+}
+
+.password-rules li.rule-met::before {
+  content: "✓ ";
+  color: var(--color-primary);
+}
+
+.change-password-modal .modal-actions {
+  margin-top: 4px;
+}
+
 /* ================= SPLIT (MASTER-DETAIL) LAYOUT ================= */
 
 .split-layout {
