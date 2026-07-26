@@ -51,7 +51,7 @@ function HeadOfDepartmentLayout() {
         }}
       >
         <NavLink to="/hod/dashboard">Dashboard</NavLink>
-        <NavLink to="/hod/courses">Courses</NavLink>
+        <NavLink to="/hod/courses">Majors & Courses</NavLink>
         <NavLink to="/hod/exam-schedule">Exam Schedule</NavLink>
       </nav>
 

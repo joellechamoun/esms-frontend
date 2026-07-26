@@ -20,35 +20,35 @@ const WEEKDAYS = [
 const SESSION_TYPE_PRESETS = [
   {
     value: "First:S1:Partial",
-    label: "First Session — S1 — Partial",
+    label: "First Session - S1 - Partial",
     sessionOrder: "First",
     semesterScope: "S1",
     examType: "Partial",
   },
   {
     value: "First:S1:Final",
-    label: "First Session — S1 — Final",
+    label: "First Session - S1 - Final",
     sessionOrder: "First",
     semesterScope: "S1",
     examType: "Final",
   },
   {
     value: "First:S2:Partial",
-    label: "First Session — S2 — Partial",
+    label: "First Session - S2 - Partial",
     sessionOrder: "First",
     semesterScope: "S2",
     examType: "Partial",
   },
   {
     value: "First:S2:Final",
-    label: "First Session — S2 — Final",
+    label: "First Session - S2 - Final",
     sessionOrder: "First",
     semesterScope: "S2",
     examType: "Final",
   },
   {
     value: "Second:Both:Final",
-    label: "Second Session — S1 & S2 — Final",
+    label: "Second Session - S1 & S2 - Final",
     sessionOrder: "Second",
     semesterScope: "Both",
     examType: "Final",
@@ -60,7 +60,7 @@ function findSessionTypePreset(sessionOrder, semesterScope, examType) {
     (preset) =>
       preset.sessionOrder === sessionOrder &&
       preset.semesterScope === semesterScope &&
-      preset.examType === examType
+      preset.examType === examType,
   );
 }
 
@@ -68,7 +68,7 @@ function getSessionTypeLabel(session) {
   const preset = findSessionTypePreset(
     session.sessionOrder,
     session.semesterScope,
-    session.examType
+    session.examType,
   );
 
   if (preset) return preset.label;
@@ -76,7 +76,7 @@ function getSessionTypeLabel(session) {
   const scopeLabel =
     session.semesterScope === "Both" ? "S1 & S2" : session.semesterScope;
 
-  return `${session.sessionOrder} Session — ${scopeLabel} — ${session.examType}`;
+  return `${session.sessionOrder} Session - ${scopeLabel} - ${session.examType}`;
 }
 
 // Exam slots are virtually always on round times, so offer a 30-minute-step
@@ -105,14 +105,17 @@ function addMinutesToTime(time, minutesToAdd) {
 function defaultTimeBlock() {
   return {
     startTime: DEFAULT_SLOT_START,
-    endTime: addMinutesToTime(DEFAULT_SLOT_START, DEFAULT_SLOT_DURATION_MINUTES),
+    endTime: addMinutesToTime(
+      DEFAULT_SLOT_START,
+      DEFAULT_SLOT_DURATION_MINUTES,
+    ),
   };
 }
 
 function nextDefaultTimeBlock(previousBlock) {
   const startTime = addMinutesToTime(
     previousBlock.endTime,
-    DEFAULT_SLOT_BREAK_MINUTES
+    DEFAULT_SLOT_BREAK_MINUTES,
   );
 
   return {
@@ -142,7 +145,7 @@ function ExamSessions() {
   const currentYear = new Date().getFullYear();
   const yearOptions = Array.from(
     { length: 11 },
-    (_, index) => currentYear + index
+    (_, index) => currentYear + index,
   );
 
   const [form, setForm] = useState({
@@ -172,7 +175,7 @@ function ExamSessions() {
   const [generating, setGenerating] = useState(false);
 
   const selectedSessionDetails = examSessions.find(
-    (session) => session._id === selectedSession
+    (session) => session._id === selectedSession,
   );
 
   const sessionStartDate =
@@ -207,9 +210,7 @@ function ExamSessions() {
 
   const fetchTimeSlots = async () => {
     try {
-      const res = await api.get(
-        `/exam-sessions/${selectedSession}/time-slots`
-      );
+      const res = await api.get(`/exam-sessions/${selectedSession}/time-slots`);
       setTimeSlots(res.data);
     } catch (err) {
       console.error(err);
@@ -253,7 +254,7 @@ function ExamSessions() {
     if (form.sessionType === "Other") {
       if (!form.otherSemesterScope || !form.otherExamType) {
         toast.error(
-          "Select a semester scope and exam type for the Other session"
+          "Select a semester scope and exam type for the Other session",
         );
         return;
       }
@@ -263,7 +264,7 @@ function ExamSessions() {
       examType = form.otherExamType;
     } else {
       const preset = SESSION_TYPE_PRESETS.find(
-        (p) => p.value === form.sessionType
+        (p) => p.value === form.sessionType,
       );
 
       if (!preset) {
@@ -306,7 +307,7 @@ function ExamSessions() {
     const preset = findSessionTypePreset(
       session.sessionOrder,
       session.semesterScope,
-      session.examType
+      session.examType,
     );
 
     setForm({
@@ -337,7 +338,7 @@ function ExamSessions() {
     } catch (err) {
       console.error(err);
       toast.error(
-        err.response?.data?.message || "Failed to delete exam session"
+        err.response?.data?.message || "Failed to delete exam session",
       );
       closeDeleteModal();
     }
@@ -388,7 +389,7 @@ function ExamSessions() {
       } else {
         await api.post(
           `/exam-sessions/${selectedSession}/time-slots`,
-          timeSlotData
+          timeSlotData,
         );
         toast.success("Time slot added successfully");
       }
@@ -420,9 +421,7 @@ function ExamSessions() {
       fetchTimeSlots();
     } catch (err) {
       console.error(err);
-      toast.error(
-        err.response?.data?.message || "Failed to delete time slot"
-      );
+      toast.error(err.response?.data?.message || "Failed to delete time slot");
       closeDeleteSlotModal();
     }
   };
@@ -431,15 +430,15 @@ function ExamSessions() {
 
   const toggleGenDay = (day) => {
     setGenDaysOfWeek((prev) =>
-      prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day]
+      prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day],
     );
   };
 
   const handleGenBlockChange = (index, field, value) => {
     setGenTimeBlocks((prev) =>
       prev.map((block, i) =>
-        i === index ? { ...block, [field]: value } : block
-      )
+        i === index ? { ...block, [field]: value } : block,
+      ),
     );
   };
 
@@ -452,7 +451,7 @@ function ExamSessions() {
 
   const removeGenBlock = (index) => {
     setGenTimeBlocks((prev) =>
-      prev.length > 1 ? prev.filter((_, i) => i !== index) : prev
+      prev.length > 1 ? prev.filter((_, i) => i !== index) : prev,
     );
   };
 
@@ -465,7 +464,7 @@ function ExamSessions() {
     }
 
     const hasIncompleteBlock = genTimeBlocks.some(
-      (block) => !block.startTime || !block.endTime
+      (block) => !block.startTime || !block.endTime,
     );
 
     if (hasIncompleteBlock) {
@@ -481,14 +480,14 @@ function ExamSessions() {
         {
           daysOfWeek: genDaysOfWeek,
           timeBlocks: genTimeBlocks,
-        }
+        },
       );
 
       toast.success(
         `Generated ${res.data.createdCount} time slot(s)` +
           (res.data.skippedCount
             ? ` (${res.data.skippedCount} already existed)`
-            : "")
+            : ""),
       );
 
       setGenDaysOfWeek([]);
@@ -497,7 +496,7 @@ function ExamSessions() {
     } catch (err) {
       console.error(err);
       toast.error(
-        err.response?.data?.message || "Failed to generate time slots"
+        err.response?.data?.message || "Failed to generate time slots",
       );
     } finally {
       setGenerating(false);
@@ -619,7 +618,7 @@ function ExamSessions() {
             <span>Loading exam sessions...</span>
           </div>
         ) : (
-          <table>
+          <table className="data-table">
             <thead>
               <tr>
                 <th>Session Name</th>
@@ -645,24 +644,26 @@ function ExamSessions() {
                   <td>{session.startDate?.slice(0, 10)}</td>
                   <td>{session.endDate?.slice(0, 10)}</td>
                   <td>
-                    <button
-                      className="table-btn"
-                      onClick={() => setSelectedSession(session._id)}
-                    >
-                      Manage Time Slots
-                    </button>
-                    <button
-                      className="table-btn"
-                      onClick={() => handleEdit(session)}
-                    >
-                      Edit
-                    </button>
-                    <button
-                      className="table-btn danger-btn"
-                      onClick={() => openDeleteModal(session._id)}
-                    >
-                      Delete
-                    </button>
+                    <div className="table-actions">
+                      <button
+                        className="table-btn"
+                        onClick={() => setSelectedSession(session._id)}
+                      >
+                        Manage Time Slots
+                      </button>
+                      <button
+                        className="table-btn"
+                        onClick={() => handleEdit(session)}
+                      >
+                        Edit
+                      </button>
+                      <button
+                        className="table-btn danger-btn"
+                        onClick={() => openDeleteModal(session._id)}
+                      >
+                        Delete
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -754,8 +755,7 @@ function ExamSessions() {
               <h3>Generate Time Slots</h3>
               <p>
                 Automatically create slots on the selected weekdays across the
-                session's date range, repeating the given time blocks each
-                day.
+                session's date range, repeating the given time blocks each day.
               </p>
             </div>
 
@@ -837,7 +837,10 @@ function ExamSessions() {
 
           <div className="page-header">
             <h2>Time Slots Program</h2>
-            <p>{timeSlots.length} time slot(s) across the session, grouped by day.</p>
+            <p>
+              {timeSlots.length} time slot(s) across the session, grouped by
+              day.
+            </p>
           </div>
 
           {loadingSlots ? (
@@ -859,7 +862,7 @@ function ExamSessions() {
                 if (!acc[slot.date]) acc[slot.date] = [];
                 acc[slot.date].push(slot);
                 return acc;
-              }, {})
+              }, {}),
             )
               .sort(([dateA], [dateB]) => dateA.localeCompare(dateB))
               .map(([date, slotsForDate]) => (
@@ -871,7 +874,7 @@ function ExamSessions() {
                     </div>
                   </div>
 
-                  <table>
+                  <table className="data-table">
                     <thead>
                       <tr>
                         <th>Start Time</th>
@@ -888,19 +891,21 @@ function ExamSessions() {
                             <td className="strong-cell">{slot.startTime}</td>
                             <td>{slot.endTime}</td>
                             <td>
-                              <button
-                                className="table-btn"
-                                onClick={() => handleEditSlot(slot)}
-                              >
-                                Edit
-                              </button>
+                              <div className="table-actions">
+                                <button
+                                  className="table-btn"
+                                  onClick={() => handleEditSlot(slot)}
+                                >
+                                  Edit
+                                </button>
 
-                              <button
-                                className="table-btn danger-btn"
-                                onClick={() => openDeleteSlotModal(slot._id)}
-                              >
-                                Delete
-                              </button>
+                                <button
+                                  className="table-btn danger-btn"
+                                  onClick={() => openDeleteSlotModal(slot._id)}
+                                >
+                                  Delete
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         ))}

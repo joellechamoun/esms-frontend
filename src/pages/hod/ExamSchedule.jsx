@@ -41,7 +41,7 @@ function HodExamSchedule() {
 
   useEffect(() => {
     Promise.all([fetchExamSessions(), fetchCourses(), fetchMajors()]).finally(
-      () => setLoading(false)
+      () => setLoading(false),
     );
   }, []);
 
@@ -85,7 +85,8 @@ function HodExamSchedule() {
     try {
       const res = await api.get("/majors");
       const ownMajors = res.data.filter(
-        (major) => (major.department?._id || major.department) === ownDepartmentId
+        (major) =>
+          (major.department?._id || major.department) === ownDepartmentId,
       );
       setMajors(ownMajors);
     } catch (err) {
@@ -124,8 +125,10 @@ function HodExamSchedule() {
   const yearColumns = useMemo(() => {
     const years = new Set(
       courses
-        .filter((course) => (course.major?._id || course.major) === selectedMajorId)
-        .map((course) => course.year)
+        .filter(
+          (course) => (course.major?._id || course.major) === selectedMajorId,
+        )
+        .map((course) => course.year),
     );
 
     return [...years]
@@ -136,20 +139,21 @@ function HodExamSchedule() {
   const examsForMajor = useMemo(
     () =>
       exams.filter(
-        (exam) => (exam.course?.major?._id || exam.course?.major) === selectedMajorId
+        (exam) =>
+          (exam.course?.major?._id || exam.course?.major) === selectedMajorId,
       ),
-    [exams, selectedMajorId]
+    [exams, selectedMajorId],
   );
 
   const unscheduledCourses = useMemo(() => {
     const scheduledCourseIds = new Set(
-      exams.map((exam) => exam.course?._id).filter(Boolean)
+      exams.map((exam) => exam.course?._id).filter(Boolean),
     );
 
     return courses.filter(
       (course) =>
         (course.major?._id || course.major) === selectedMajorId &&
-        !scheduledCourseIds.has(course._id)
+        !scheduledCourseIds.has(course._id),
     );
   }, [courses, exams, selectedMajorId]);
 
@@ -198,7 +202,7 @@ function HodExamSchedule() {
       console.error(err);
       toast.error(
         err.response?.data?.message ||
-          (exam ? "Failed to move exam" : "Failed to schedule exam")
+          (exam ? "Failed to move exam" : "Failed to schedule exam"),
       );
     }
   };
@@ -238,7 +242,7 @@ function HodExamSchedule() {
     } catch (err) {
       console.error(err);
       toast.error(
-        err.response?.data?.message || "Failed to submit exam schedule"
+        err.response?.data?.message || "Failed to submit exam schedule",
       );
     }
   };
@@ -248,8 +252,8 @@ function HodExamSchedule() {
       <div className="page-header">
         <h2>Exam Schedule</h2>
         <p>
-          Build your department's exam schedule for a session, then submit it
-          to the admin for approval.
+          Build your department's exam schedule for a session, then submit it to
+          the admin for approval.
         </p>
       </div>
 
@@ -291,7 +295,9 @@ function HodExamSchedule() {
         <>
           <div className="form-card">
             <div className="section-title">
-              <h3>Schedule Status: {STATUS_LABELS[schedule?.status || "Draft"]}</h3>
+              <h3>
+                Schedule Status: {STATUS_LABELS[schedule?.status || "Draft"]}
+              </h3>
               {schedule?.status === "Draft" && schedule?.rejectionReason && (
                 <p style={{ color: "#b3261e" }}>
                   Returned by admin: {schedule.rejectionReason}
@@ -299,18 +305,20 @@ function HodExamSchedule() {
               )}
               {!schedule && (
                 <p>
-                  No exams added yet — pick a major below, then drag courses
-                  onto the grid to start the draft.
+                  No exams added yet. Pick a major below, then drag courses onto
+                  the grid to start the draft.
                 </p>
               )}
               {schedule?.status === "PendingApproval" && (
-                <p>Awaiting admin approval. You can't make changes right now.</p>
+                <p>
+                  Awaiting admin approval. You can't make changes right now.
+                </p>
               )}
               {schedule?.status === "Approved" && (
                 <p>Approved by admin — awaiting publication.</p>
               )}
               {schedule?.status === "Published" && (
-                <p>Published — this schedule is final.</p>
+                <p>Published. This schedule is final.</p>
               )}
             </div>
           </div>
@@ -318,7 +326,7 @@ function HodExamSchedule() {
           {majors.length === 0 ? (
             <div className="table-card">
               <div className="empty-table">
-                No majors in your department yet — add some in Departments first.
+                No majors in your department yet. Add some in Departments first.
               </div>
             </div>
           ) : (

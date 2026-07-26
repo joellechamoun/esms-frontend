@@ -189,7 +189,7 @@ function HodCourses() {
               </div>
             </div>
 
-            <table>
+            <table className="data-table">
               <thead>
                 <tr>
                   <th>Code</th>
@@ -302,7 +302,7 @@ function HodCourses() {
                     </div>
                   </div>
 
-                  <table>
+                  <table className="data-table">
                     <thead>
                       <tr>
                         <th>Code</th>
@@ -321,18 +321,20 @@ function HodCourses() {
                           <td>{course.year}</td>
                           <td>{course.semester}</td>
                           <td>
-                            <button
-                              className="table-btn"
-                              onClick={() => handleCourseEdit(course)}
-                            >
-                              Edit
-                            </button>
-                            <button
-                              className="table-btn danger-btn"
-                              onClick={() => openDeleteModal(course._id)}
-                            >
-                              Delete
-                            </button>
+                            <div className="table-actions">
+                              <button
+                                className="table-btn"
+                                onClick={() => handleCourseEdit(course)}
+                              >
+                                Edit
+                              </button>
+                              <button
+                                className="table-btn danger-btn"
+                                onClick={() => openDeleteModal(course._id)}
+                              >
+                                Delete
+                              </button>
+                            </div>
                           </td>
                         </tr>
                       ))}
